@@ -1,6 +1,6 @@
-# 📖 Kamus Bahasa Indonesia — Aplikasi Desktop JavaFX
+# 📖 Kamus Bahasa Indonesia — Aplikasi Desktop Java Swing (JFrame)
 
-Aplikasi kamus dua arah (**Indonesia ↔ Inggris**) berbasis struktur data **Red-Black Tree (RBT)** untuk penyimpanan kosakata serta **Custom HashMap** untuk memicu fitur *gimmick* / *easter egg*. Proyek ini dikembangkan menggunakan **Java 21**, **Apache Maven**, dan **JavaFX**.
+Aplikasi kamus dua arah (**Indonesia ↔ Inggris**) berbasis struktur data **Red-Black Tree (RBT)** untuk penyimpanan kosakata serta **Custom HashMap** untuk memicu fitur *gimmick* / *easter egg*. Proyek ini dikembangkan menggunakan **Java 21**, **Apache Maven**, dan **Java Swing (JFrame)**.
 
 ---
 
@@ -25,7 +25,7 @@ src/
 │   │   │   ├── State.java               # Enum mode arah terjemahan yang aktif
 │   │   │   └── CsvLoader.java           # Pembaca berkas CSV ke dalam struktur kamus
 │   │   ├── Main.java                    # Titik masuk (entry point) aplikasi JavaFX
-│   │   └── MainController.java          # Pengatur interaksi komponen pada antarmuka GUI
+│   │   └── KamusFrame.java              # Jendela GUI (JFrame) beserta logika interaksinya
 │   └── resources/
 │       ├── fxml/
 │       │   └── main-view.fxml           # Susunan tata letak halaman utama GUI
@@ -148,7 +148,7 @@ mvn clean install
 
 **Jalankan antarmuka JavaFX melalui Maven:**
 ```bash
-mvn javafx:run
+mvn compile exec:java
 ```
 
 ---

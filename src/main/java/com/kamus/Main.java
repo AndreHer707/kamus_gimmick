@@ -1,21 +1,15 @@
 package com.kamus;
 
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
-public class Main extends Application {
-    @Override
-    public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main-view.fxml"));
-        Scene scene = new Scene(loader.load(), 720, 480);
-        stage.setTitle("Kamus Bahasa Indonesia - Red-Black Tree");
-        stage.setScene(scene);
-        stage.show();
-    }
-
+public class Main {
     public static void main(String[] args) {
-        launch(args);
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception ignored) {
+            // jika gagal, Swing memakai tampilan bawaan
+        }
+        SwingUtilities.invokeLater(() -> new KamusForm().setVisible(true));
     }
 }
